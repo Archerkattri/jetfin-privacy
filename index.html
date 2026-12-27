@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Jetfin</title>
+  <meta name="description" content="Privacy Policy for Jetfin, an open-source native Jellyfin client.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f7f8;
+      --panel: #ffffff;
+      --text: #1d232a;
+      --muted: #5b6570;
+      --border: #dfe3e8;
+      --accent: #b42318;
+      --link: #0b5cad;
+      --code-bg: #f0f2f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101216;
+        --panel: #171a20;
+        --text: #e8ebef;
+        --muted: #a6b0bc;
+        --border: #2c323b;
+        --accent: #ff6b5e;
+        --link: #7cb7ff;
+        --code-bg: #222731;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .06);
+    }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 22px; color: var(--accent); text-decoration: none; }
+    h1 { font-size: 30px; line-height: 1.2; letter-spacing: -.02em; margin: 16px 0 6px; }
+    h2 { font-size: 19px; margin: 28px 0 8px; }
+    h3 { font-size: 16px; margin: 18px 0 4px; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    a { color: var(--link); }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; font-size: .9em; }
+    footer { border-top: 1px solid var(--border); margin-top: 32px; padding-top: 18px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 600px) { main { padding: 22px; } h1 { font-size: 26px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="https://github.com/Archerkattri/jetfin">Jetfin</a>
+      <h1>Privacy Policy</h1>
+      <p class="muted">Effective date: December 26, 2026</p>
+    </header>
+
+    <p>Jetfin is an open-source, self-hosted media client for Jellyfin (<code>GPL-3.0-only</code>). Jetfin has <strong>no developer-operated backend</strong>, <strong>no analytics</strong>, <strong>no telemetry</strong>, <strong>no crash reporting service</strong>, and <strong>no advertising SDKs</strong>.</p>
+
+    <h2>Information Jetfin Handles</h2>
+
+    <h3>1. Your Jellyfin Server</h3>
+    <p>When you sign in, Jetfin connects <strong>directly</strong> to the Jellyfin server URL you enter:</p>
+    <ul>
+      <li><strong>Authentication:</strong> Your username and password are sent only to your Jellyfin server (<code>POST /Users/AuthenticateByName</code>) to obtain a session access token. Jetfin does not store your password.</li>
+      <li><strong>Device Identifier &amp; Metadata:</strong> Jetfin sends a client name, device name, app version, and a locally generated device identifier (<code>DeviceId</code>) in the MediaBrowser <code>Authorization</code> header so your Jellyfin server can identify and manage the session.</li>
+      <li><strong>Library, Search &amp; Playback Activity:</strong> Search queries, browsing requests, and playback state reports (start, progress, stop, track selection) are sent directly to your configured Jellyfin server (<code>Sessions/Playing</code>, <code>Sessions/Playing/Progress</code>, <code>Sessions/Playing/Stopped</code>) to support Continue Watching, watched status, and session management.</li>
+    </ul>
+
+    <h3>2. Optional User-Configured Services</h3>
+    <p>If you explicitly configure external integrations in <strong>Requests &amp; Manage</strong>, Jetfin connects directly to the server URLs you provide:</p>
+    <ul>
+      <li><strong>Seerr, Radarr, Sonarr, or Stream Add-ons:</strong> Requests and API keys are sent only to those user-configured endpoints. API keys are held in zeroizing memory and redacted from logs and error messages.</li>
+    </ul>
+
+    <h3>3. Optional BitTorrent P2P Streaming</h3>
+    <p>If you explicitly start playback of a magnet URI or torrent stream, the embedded peer-to-peer engine (<code>librqbit</code>) connects directly to BitTorrent peers to fetch media segments:</p>
+    <ul>
+      <li>Peers in the swarm can see your device's IP address (standard BitTorrent protocol behavior).</li>
+      <li>Temporary stream buffers are written to the local temporary cache directory (<code>jetfin-torrent-stream</code>).</li>
+    </ul>
+
+    <h2>On-Device Storage &amp; Credentials</h2>
+    <ul>
+      <li><strong>Desktop Credentials:</strong> On Windows (Credential Manager), macOS (Keychain), and Linux (Secret Service), session tokens are stored in the operating system's credential store. If no OS credential store is available, tokens remain in memory only; Jetfin never falls back to plaintext token files.</li>
+      <li><strong>Android TV:</strong> Session tokens are currently kept in memory only and cleared when the app restarts.</li>
+      <li><strong>Settings, Caches &amp; Downloads:</strong> Application settings, artwork caches, optional offline downloads, and redacted logs are stored locally inside private OS application directories (for example, <code>~/Library/Application Support/org.Jellyfin.Kattri</code> and <code>~/Library/Caches/org.Jellyfin.Kattri</code> on macOS, private app storage on Android, and standard XDG/AppData folders on Linux/Windows).</li>
+      <li><strong>No Secret Logging:</strong> Passwords, access tokens, API keys, and upstream authenticated URLs are never intentionally written to settings files, download manifests, or logs.</li>
+    </ul>
+
+    <h2>Your Controls</h2>
+    <ul>
+      <li>Sign out inside the app to clear the active session and remove saved tokens from the OS credential store.</li>
+      <li>Remove local settings, caches, and downloads by deleting Jetfin's application data directories or uninstalling the app.</li>
+      <li>Because Jetfin never sends data to the developer, there is no developer-side account or database to delete.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy can be raised via the public repository: <a href="https://github.com/Archerkattri/jetfin/issues">github.com/Archerkattri/jetfin/issues</a>. For security vulnerabilities, see <a href="https://github.com/Archerkattri/jetfin/blob/rust-main/SECURITY.md">SECURITY.md</a>.</p>
+
+    <footer>
+      Jetfin is an independent open-source client and is not affiliated with or endorsed by the Jellyfin project.
+    </footer>
+  </main>
+</body>
+</html>
